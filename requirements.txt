@@ -1,0 +1,5 @@
+# 🔮 天机阁 - 算命机器人 依赖
+openai>=1.0.0
+python-dotenv>=1.0.0
+fastapi>=0.110.0
+uvicorn>=0.27.0

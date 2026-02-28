@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 天机阁 · 玄清子大师</title>
+    <style>
+        /* ============================================
+           CSS 变量 & 基础重置
+           ============================================ */
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-card: #12122a;
+            --bg-input: #1a1a3e;
+            --gold: #d4a843;
+            --gold-light: #f0d68a;
+            --gold-dim: #8a6d2b;
+            --purple: #7b2d8e;
+            --purple-light: #a855c7;
+            --text-main: #e8e0d0;
+            --text-dim: #8a8098;
+            --accent-red: #c0392b;
+            --border: #2a2a4a;
+            --shadow-glow: rgba(212, 168, 67, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', '微软雅黑', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ============================================
+           背景粒子动画 (纯 CSS)
+           ============================================ */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(2px 2px at 20% 30%, rgba(212,168,67,0.3), transparent),
+                radial-gradient(2px 2px at 40% 70%, rgba(123,45,142,0.2), transparent),
+                radial-gradient(1px 1px at 60% 20%, rgba(212,168,67,0.2), transparent),
+                radial-gradient(2px 2px at 80% 80%, rgba(168,85,199,0.15), transparent),
+                radial-gradient(1px 1px at 10% 90%, rgba(212,168,67,0.25), transparent),
+                radial-gradient(1px 1px at 90% 10%, rgba(123,45,142,0.2), transparent),
+                radial-gradient(2px 2px at 50% 50%, rgba(212,168,67,0.1), transparent);
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        /* ============================================
+           顶部标题栏
+           ============================================ */
+        .header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 18px 20px 14px;
+            background: linear-gradient(180deg, #0f0f28 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--purple-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+        }
+
+        .header p {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--gold-dim);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-reset:hover {
+            background: rgba(212, 168, 67, 0.15);
+            border-color: var(--gold);
+            box-shadow: 0 0 12px var(--shadow-glow);
+        }
+
+        /* ============================================
+           聊天区域
+           ============================================ */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            scroll-behavior: smooth;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            border-radius: 3px;
+        }
+
+        /* 欢迎卡片 */
+        .welcome-card {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(145deg, rgba(18,18,42,0.9), rgba(26,26,62,0.7));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 0 40px rgba(212, 168, 67, 0.08);
+        }
+
+        .welcome-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-card h2 {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+        }
+
+        .welcome-card .subtitle {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .welcome-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .welcome-tags span {
+            background: rgba(212, 168, 67, 0.1);
+            border: 1px solid rgba(212, 168, 67, 0.25);
+            color: var(--gold);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .quick-questions button {
+            background: rgba(123, 45, 142, 0.12);
+            border: 1px solid rgba(123, 45, 142, 0.3);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quick-questions button:hover {
+            background: rgba(123, 45, 142, 0.25);
+            border-color: var(--purple-light);
+            box-shadow: 0 0 15px rgba(123, 45, 142, 0.2);
+            transform: translateX(4px);
+        }
+
+        /* 消息气泡 */
+        .message {
+            max-width: 75%;
+            margin-bottom: 18px;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            margin-left: auto;
+        }
+
+        .message.assistant {
+            margin-right: auto;
+        }
+
+        .message-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+            padding: 0 4px;
+        }
+
+        .message.user .message-label {
+            text-align: right;
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 14px;
+            line-height: 1.7;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, var(--purple), #5a1f6e);
+            border: 1px solid rgba(168, 85, 199, 0.3);
+            border-radius: 14px 14px 4px 14px;
+            color: #f0e8f5;
+        }
+
+        .message.assistant .message-bubble {
+            background: linear-gradient(135deg, rgba(18,18,42,0.95), rgba(26,26,62,0.85));
+            border: 1px solid rgba(212, 168, 67, 0.2);
+            border-radius: 14px 14px 14px 4px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Markdown 渲染样式 */
+        .message.assistant .message-bubble h3 {
+            color: var(--gold-light);
+            font-size: 0.95rem;
+            margin: 16px 0 8px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(212,168,67,0.15);
+        }
+
+        .message.assistant .message-bubble h3:first-child {
+            margin-top: 0;
+        }
+
+        .message.assistant .message-bubble hr {
+            border: none;
+            border-top: 1px solid rgba(212,168,67,0.15);
+            margin: 12px 0;
+        }
+
+        .message.assistant .message-bubble strong {
+            color: var(--gold);
+        }
+
+        .message.assistant .message-bubble em {
+            color: var(--purple-light);
+        }
+
+        .message.assistant .message-bubble p {
+            margin: 6px 0;
+        }
+
+        .message.assistant .message-bubble ol,
+        .message.assistant .message-bubble ul {
+            padding-left: 20px;
+            margin: 6px 0;
+        }
+
+        .message.assistant .message-bubble li {
+            margin: 3px 0;
+        }
+
+        /* 打字指示器 */
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 0;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: bounce 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ============================================
+           输入区域
+           ============================================ */
+        .input-area {
+            position: relative;
+            z-index: 10;
+            padding: 16px 20px 20px;
+            background: linear-gradient(0deg, #0a0a1a 0%, rgba(10,10,26,0.95) 100%);
+            border-top: 1px solid var(--border);
+        }
+
+        .input-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .input-wrapper textarea {
+            flex: 1;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            min-height: 46px;
+            max-height: 120px;
+            line-height: 1.5;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-wrapper textarea:focus {
+            border-color: var(--gold-dim);
+            box-shadow: 0 0 15px var(--shadow-glow);
+        }
+
+        .input-wrapper textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        .btn-send {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+            color: var(--bg-dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 168, 67, 0.4);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .input-hint {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-top: 8px;
+            opacity: 0.6;
+        }
+
+        /* ============================================
+           响应式
+           ============================================ */
+        @media (max-width: 640px) {
+            .header h1 { font-size: 1.2rem; letter-spacing: 2px; }
+            .header-actions { position: static; transform: none; margin-top: 8px; }
+            .message { max-width: 90%; }
+            .welcome-card { margin: 20px 10px; padding: 24px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部标题栏 -->
+<div class="header">
+    <h1>🔮 天机阁 · 玄清子大师</h1>
+    <p>精通八字 · 紫微斗数 · 塔罗 · 占星 · 易经 — "天机不可泄露，但可以泄露给你"</p>
+    <div class="header-actions">
+        <button class="btn-reset" onclick="resetChat()">🔄 重开天机</button>
+    </div>
+</div>
+
+<!-- 聊天区域 -->
+<div class="chat-container" id="chatContainer">
+    <!-- 欢迎卡片 -->
+    <div class="welcome-card" id="welcomeCard">
+        <div class="icon">🔮</div>
+        <h2>天机阁大门已开</h2>
+        <p class="subtitle">施主请入座，老夫已掐指以待……</p>
+        <div class="welcome-tags">
+            <span>八字命理</span>
+            <span>塔罗占卜</span>
+            <span>星座运势</span>
+            <span>紫微斗数</span>
+            <span>易经六爻</span>
+            <span>姻缘合盘</span>
+        </div>
+        <div class="quick-questions">
+            <button onclick="sendQuickMessage('大师，帮我看看最近的事业运势如何？')">💼 大师，帮我看看最近的事业运势如何？</button>
+            <button onclick="sendQuickMessage('我最近和对象分手了，还有机会复合吗？')">💔 我和对象分手了，还有复合的机会吗？</button>
+            <button onclick="sendQuickMessage('大师，帮我算算今年的财运')">💰 大师，帮我算算今年的财运</button>
+            <button onclick="sendQuickMessage('我是1999年3月15日出生的，帮我看看命盘')">🌟 帮我看看命盘（附生日）</button>
+        </div>
+    </div>
+</div>
+
+<!-- 输入区域 -->
+<div class="input-area">
+    <div class="input-wrapper">
+        <textarea
+            id="userInput"
+            placeholder="施主请说……（按 Enter 发送，Shift+Enter 换行）"
+            rows="1"
+            onkeydown="handleKeyDown(event)"
+            oninput="autoResize(this)"
+        ></textarea>
+        <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+            ✦
+        </button>
+    </div>
+    <div class="input-hint">💡 可以问事业、财运、健康、学业、感情等任何问题，大师都会指点迷津</div>
+</div>
+
+<script>
+    // ============================================
+    // 状态管理
+    // ============================================
+    const sessionId = crypto.randomUUID();
+    let isStreaming = false;
+
+    const chatContainer = document.getElementById('chatContainer');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const welcomeCard = document.getElementById('welcomeCard');
+
+    // ============================================
+    // 简易 Markdown 渲染（不引入外部库）
+    // ============================================
+    function renderMarkdown(text) {
+        let html = text
+            // 转义 HTML（防 XSS）
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            // --- 分割线
+            .replace(/^---$/gm, '<hr>')
+            // ### 标题
+            .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+            // **粗体**
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            // *斜体*
+            .replace(/\*(.+?)\*/g, '<em>$1</em>')
+            // 有序列表
+            .replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>')
+            // 无序列表
+            .replace(/^[-•]\s+(.+)$/gm, '<li>$1</li>')
+            // 段落（双换行）
+            .replace(/\n\n/g, '</p><p>')
+            // 单换行
+            .replace(/\n/g, '<br>');
+
+        // 包裹连续 <li> 为 <ul>
+        html = html.replace(/((?:<li>.*?<\/li>(?:<br>)?)+)/g, '<ul>$1</ul>');
+        html = html.replace(/<ul>(.*?)<\/ul>/gs, (match, inner) => {
+            return '<ul>' + inner.replace(/<br>/g, '') + '</ul>';
+        });
+
+        return '<p>' + html + '</p>';
+    }
+
+    // ============================================
+    // 消息 DOM 操作
+    // ============================================
+    function addMessage(role, content, isHtml = false) {
+        // 隐藏欢迎卡片
+        if (welcomeCard) welcomeCard.style.display = 'none';
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${role}`;
+
+        const label = document.createElement('div');
+        label.className = 'message-label';
+        label.textContent = role === 'user' ? '🙋 施主' : '🔮 玄清子大师';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+
+        if (isHtml) {
+            bubble.innerHTML = content;
+        } else {
+            bubble.textContent = content;
+        }
+
+        msgDiv.appendChild(label);
+        msgDiv.appendChild(bubble);
+        chatContainer.appendChild(msgDiv);
+        scrollToBottom();
+
+        return bubble;
+    }
+
+    function addTypingIndicator() {
+        if (welcomeCard) welcomeCard.style.display = 'none';
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message assistant';
+        msgDiv.id = 'typingMsg';
+
+        const label = document.createElement('div');
+        label.className = 'message-label';
+        label.textContent = '🔮 玄清子大师正在掐指推算……';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+
+        msgDiv.appendChild(label);
+        msgDiv.appendChild(bubble);
+        chatContainer.appendChild(msgDiv);
+        scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+        const el = document.getElementById('typingMsg');
+        if (el) el.remove();
+    }
+
+    function scrollToBottom() {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    // ============================================
+    // 发送消息 & 流式接收
+    // ============================================
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text || isStreaming) return;
+
+        // 显示用户消息
+        addMessage('user', text);
+        userInput.value = '';
+        userInput.style.height = 'auto';
+        setStreaming(true);
+
+        // 显示加载指示器
+        addTypingIndicator();
+
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: text,
+                    session_id: sessionId,
+                }),
+            });
+
+            // 移除加载指示器，创建助手消息气泡
+            removeTypingIndicator();
+            const bubble = addMessage('assistant', '', true);
+
+            // 读取 SSE 流
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let fullText = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value, { stream: true });
+                // 解析 SSE 数据行
+                const lines = chunk.split('\n');
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        try {
+                            const data = JSON.parse(line.slice(6));
+                            if (data.token) {
+                                fullText += data.token;
+                                bubble.innerHTML = renderMarkdown(fullText);
+                                scrollToBottom();
+                            }
+                            if (data.error) {
+                                bubble.innerHTML = `<p style="color: var(--accent-red);">⚠️ ${data.error}</p><p>请施主稍后再试……</p>`;
+                            }
+                        } catch (e) {
+                            // 忽略不完整的 JSON
+                        }
+                    }
+                }
+            }
+        } catch (err) {
+            removeTypingIndicator();
+            addMessage('assistant', `⚠️ 天机阁连接中断：${err.message}，请稍后再试。`, true);
+        } finally {
+            setStreaming(false);
+        }
+    }
+
+    function sendQuickMessage(text) {
+        userInput.value = text;
+        sendMessage();
+    }
+
+    // ============================================
+    // 重置对话
+    // ============================================
+    async function resetChat() {
+        if (isStreaming) return;
+
+        try {
+            await fetch('/api/reset', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_id: sessionId }),
+            });
+        } catch (e) { /* ignore */ }
+
+        // 清空聊天区域，恢复欢迎卡片
+        chatContainer.innerHTML = '';
+        const card = createWelcomeCard();
+        chatContainer.appendChild(card);
+    }
+
+    function createWelcomeCard() {
+        const div = document.createElement('div');
+        div.className = 'welcome-card';
+        div.id = 'welcomeCard';
+        div.innerHTML = `
+            <div class="icon">🔮</div>
+            <h2>天机阁大门已开</h2>
+            <p class="subtitle">施主请入座，老夫已掐指以待……</p>
+            <div class="welcome-tags">
+                <span>八字命理</span><span>塔罗占卜</span><span>星座运势</span>
+                <span>紫微斗数</span><span>易经六爻</span><span>姻缘合盘</span>
+            </div>
+            <div class="quick-questions">
+                <button onclick="sendQuickMessage('大师，帮我看看最近的事业运势如何？')">💼 大师，帮我看看最近的事业运势如何？</button>
+                <button onclick="sendQuickMessage('我最近和对象分手了，还有机会复合吗？')">💔 我和对象分手了，还有复合的机会吗？</button>
+                <button onclick="sendQuickMessage('大师，帮我算算今年的财运')">💰 大师，帮我算算今年的财运</button>
+                <button onclick="sendQuickMessage('我是1999年3月15日出生的，帮我看看命盘')">🌟 帮我看看命盘（附生日）</button>
+            </div>
+        `;
+        return div;
+    }
+
+    // ============================================
+    // UI 辅助
+    // ============================================
+    function setStreaming(val) {
+        isStreaming = val;
+        sendBtn.disabled = val;
+        userInput.disabled = val;
+        if (!val) userInput.focus();
+    }
+
+    function handleKeyDown(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    }
+
+    function autoResize(el) {
+        el.style.height = 'auto';
+        el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    // 页面加载后聚焦输入框
+    window.addEventListener('load', () => userInput.focus());
+</script>
+
+</body>
+</html>
